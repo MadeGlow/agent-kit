@@ -1,0 +1,22 @@
+{
+  "name": "madeglow-agent-kit",
+  "private": true,
+  "description": "Workspace root for the Made Glow agent kit. Not published; the packages under packages/ are.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/sdk",
+    "packages/mcp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs && npm test --workspaces --if-present",
+    "test:kit": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

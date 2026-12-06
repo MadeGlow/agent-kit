@@ -1,0 +1,53 @@
+{
+  "name": "@madeglow/mcp",
+  "version": "1.0.0",
+  "description": "Made Glow MCP server over stdio: find independent beauty pros in Florida from any MCP client.",
+  "mcpName": "com.madeglow/discovery",
+  "license": "MIT",
+  "author": "Made Glow, Inc.",
+  "homepage": "https://madeglow.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadeGlow/agent-kit.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/MadeGlow/agent-kit/issues",
+    "email": "engineering@madeglow.com"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "madeglow",
+    "beauty",
+    "booking",
+    "ai-agents"
+  ],
+  "type": "module",
+  "bin": {
+    "madeglow-mcp": "./bin/madeglow-mcp.js"
+  },
+  "exports": {
+    ".": "./src/bridge.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

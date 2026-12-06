@@ -1,0 +1,11 @@
+You are working in packages/sdk of MadeGlow/agent-kit, the official Made Glow SDK and CLI (npm package "@madeglow/sdk", command "madeglow"). Full rules: AGENTS.md.
+
+- Build: npm run build. Test: npm test (node:test against dist/, fake fetch, no network).
+- Zero runtime dependencies. Dev dependencies: typescript and @types/node only.
+- Truthfulness: every method calls a real, live endpoint (MCP https://api.madeglow.com/mcp/consumer: search_pros, get_pro, get_availability, start_booking; REST POST /search/pros, GET /pros/{id}, GET /health). Never invent endpoints, fields, prices or features.
+- Nothing books, charges or tips. start_booking returns a link; the person finishes in the Made Glow app.
+- Prices are integer USD cents from the pro's listing at request time. Never hard-code or estimate them.
+- client.ts, types.ts, errors.ts, format.ts stay portable (no node: imports, process or Buffer). Only cli.ts and cli-core.ts may use Node.
+- No custom headers on MCP calls (CORS allows Content-Type, Authorization, Accept). No personal data anywhere.
+- Errors are MadeGlowError with kind rpc | tool | http | rate_limited, preserving the server code and details.
+- Keep src/version.ts equal to package.json version.

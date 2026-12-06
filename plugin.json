@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "made-glow",
+  "version": "1.0.0",
+  "description": "Find independent beauty professionals in Florida through Made Glow: search by service and location, read each pro's real menu and prices, check published hours, estimate the all-in booking cost, and hand off to the Made Glow app to book. Read-only; nothing books or charges.",
+  "author": {
+    "name": "Made Glow, Inc.",
+    "url": "https://madeglow.com"
+  },
+  "homepage": "https://madeglow.com/api-docs",
+  "repository": "https://github.com/MadeGlow/agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "made-glow",
+    "beauty",
+    "booking",
+    "salon",
+    "hair",
+    "nails",
+    "makeup",
+    "skincare",
+    "florida",
+    "mcp",
+    "agent-skills"
+  ]
+}

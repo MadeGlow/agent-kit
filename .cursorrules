@@ -1,0 +1,11 @@
+All instructions for this repo are in AGENTS.md. Read and follow it.
+
+Short version:
+- Made Glow MCP server (read-only, no key): https://api.madeglow.com/mcp/consumer. Tools: search_pros, get_pro, get_availability, start_booking.
+- Quote prices and durations from get_pro, never from memory. Made Glow is Florida-only.
+- get_availability is the published schedule, not a live slot. Never promise a time.
+- Nothing books, pays or tips. Hand off with the start_booking link; the person finishes in the Made Glow app.
+- The SKILL.md files are byte-for-byte copies of https://madeglow.com/.well-known/agent-skills/. Change them at the source, not here.
+- Never add a tool, field, price or feature the live API does not have. No secrets in this repo.
+- packages/mcp (@madeglow/mcp) only forwards to the hosted server; never add tools there. packages/sdk has its own AGENTS.md.
+- Run npm test from the repo root before every change.

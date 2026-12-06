@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.madeglow/discovery",
+  "title": "Made Glow - Find a Beauty Pro",
+  "description": "Find independent beauty pros in Florida: real menus and prices, published hours, app booking link.",
+  "version": "1.0.0",
+  "websiteUrl": "https://madeglow.com/api-docs",
+  "repository": {
+    "url": "https://github.com/MadeGlow/agent-kit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://madeglow.com/assets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@madeglow/mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.madeglow.com/mcp/consumer"
+    }
+  ]
+}

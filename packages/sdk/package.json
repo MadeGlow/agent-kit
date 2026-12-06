@@ -1,0 +1,64 @@
+{
+  "name": "@madeglow/sdk",
+  "version": "0.1.0",
+  "description": "Official Made Glow SDK and CLI: find independent beauty pros in Florida, read real menus and prices, check published hours, and get a booking link. Read-only; nothing books or charges.",
+  "license": "MIT",
+  "author": "Made Glow, Inc.",
+  "homepage": "https://madeglow.com/api-docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadeGlow/agent-kit.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/MadeGlow/agent-kit/issues",
+    "email": "engineering@madeglow.com"
+  },
+  "keywords": [
+    "beauty",
+    "booking",
+    "mcp",
+    "ai-agents",
+    "madeglow",
+    "model-context-protocol",
+    "sdk",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "madeglow": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test test/client.test.mjs test/cli.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "typescript": "~5.9.3"
+  }
+}
