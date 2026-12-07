@@ -60,7 +60,8 @@ process.on('SIGTERM', shutdown);
 // The client closed its end: answer what is already in flight, then exit.
 process.stdin.on('end', async () => {
   await bridge.drain();
-  await shutdown();
+  await bridge.close();
+  // Returning lets Node flush stdout, including writes below its high-water mark.
 });
 
 try {
