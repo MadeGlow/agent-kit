@@ -9,6 +9,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -199,6 +201,45 @@ test('drain waits for in-flight replies before the bridge closes', async () => {
   await bridge.close();
 });
 
+for (const outcome of ['success', 'timeout', 'upstream error']) {
+  test(`drain waits for a backpressured ${outcome} reply`, async () => {
+    const local = fakeTransport();
+    const remote = fakeTransport({ sendThrows: outcome === 'upstream error' && new Error('offline') });
+    const bridge = createBridge({ local, remote, timeoutMs: outcome === 'timeout' ? 10 : 5000 });
+    let releaseWrite;
+    let signalWrite;
+    const blocked = new Promise((resolve) => { releaseWrite = resolve; });
+    const started = new Promise((resolve) => { signalWrite = resolve; });
+    local.send = async (message) => {
+      signalWrite();
+      await blocked;
+      local.sent.push(message);
+    };
+    await bridge.start();
+    const request = local.onmessage({ jsonrpc: '2.0', id: 9, method: 'tools/list' });
+    let finished = 0;
+    const before = bridge.drain().then(() => { finished++; });
+    const reply = { jsonrpc: '2.0', id: 9, result: { tools: [] } };
+    if (outcome === 'success') void remote.onmessage(reply);
+    if (outcome === 'timeout') await new Promise((resolve) => setTimeout(resolve, 20));
+    await started;
+    const during = bridge.drain().then(() => { finished++; });
+    try {
+      await tick();
+      assert.equal(finished, 0, 'shutdown must wait until the local write finishes');
+      await remote.onmessage(reply); // A duplicate or late reply while the first write is blocked.
+    } finally {
+      releaseWrite();
+      await Promise.all([request, before, during]);
+      await bridge.close();
+    }
+    assert.equal(local.sent.length, 1);
+    assert.equal(local.sent[0].id, 9);
+    if (outcome === 'success') assert.deepEqual(local.sent[0], reply);
+    else assert.equal(local.sent[0].error.code, UPSTREAM_ERROR_CODE);
+  });
+}
+
 // ------------------------------------------------------- end to end (bin)
 
 /**
@@ -267,6 +308,31 @@ test('end to end: the bin forwards initialize, tools/list and tools/call to the 
     assert.ok(upstream.seen.userAgents.every((ua) => ua === USER_AGENT), `User-Agent sent: ${upstream.seen.userAgents}`);
   } finally {
     await client.close();
+    await upstream.close();
+  }
+});
+
+test('stdin EOF preserves a complete response larger than the stdout buffer', { timeout: 10_000 }, async () => {
+  const upstream = await startUpstream();
+  const child = spawn(process.execPath, [BIN], {
+    env: { PATH: process.env.PATH, MADEGLOW_MCP_URL: upstream.url },
+    stdio: ['pipe', 'pipe', 'ignore'],
+  });
+  const exited = once(child, 'close');
+  try {
+    const text = 'x'.repeat(256 * 1024);
+    const request = { jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'echo', arguments: { text } } };
+    child.stdin.end(JSON.stringify(request) + '\n');
+    // Leave stdout paused until the child has started to deliver the final reply.
+    await once(child.stdout, 'readable');
+    const chunks = [];
+    for await (const chunk of child.stdout) chunks.push(chunk);
+    assert.deepEqual(await exited, [0, null]);
+    const reply = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    assert.equal(reply.id, request.id);
+    assert.equal(reply.result.structuredContent.received.text, text);
+  } finally {
+    child.kill();
     await upstream.close();
   }
 });

@@ -112,27 +112,31 @@ export function createBridge({
 } = {}) {
   /** Requests sent upstream and not yet answered: id -> timer. */
   const pending = new Map();
-  /** Callbacks waiting for pending to empty (see drain). */
-  let drainWaiters = [];
+  const drainWaiters = new Set();
+  let writing = 0;
   let initializeId;
   let closed = false;
 
+  const idle = () => pending.size === 0 && writing === 0;
+  const notifyIfIdle = () => {
+    if (!idle()) return;
+    for (const done of drainWaiters) done();
+    drainWaiters.clear();
+  };
+
   const answer = async (reply) => {
+    writing++;
+    if (isResponse(reply)) {
+      clearTimeout(pending.get(reply.id));
+      pending.delete(reply.id);
+    }
     try {
       await local.send(reply);
     } catch (err) {
       log(`[madeglow-mcp] could not write to the client: ${err?.name ?? 'Error'}`);
-    }
-  };
-
-  const settle = (id) => {
-    const timer = pending.get(id);
-    if (timer) clearTimeout(timer);
-    pending.delete(id);
-    if (pending.size === 0 && drainWaiters.length) {
-      const waiters = drainWaiters;
-      drainWaiters = [];
-      for (const done of waiters) done();
+    } finally {
+      writing--;
+      notifyIfIdle();
     }
   };
 
@@ -141,13 +145,11 @@ export function createBridge({
       if (message.method === 'initialize') initializeId = message.id;
       const timer = setTimeout(() => {
         if (!pending.has(message.id)) return;
-        settle(message.id);
         log(`[madeglow-mcp] no reply to ${message.method} within ${timeoutMs} ms`);
         const err = new Error('timeout');
         err.name = 'TimeoutError';
         void answer(upstreamErrorFor(message.id, err));
       }, timeoutMs);
-      timer.unref?.();
       pending.set(message.id, timer);
     }
     try {
@@ -155,7 +157,6 @@ export function createBridge({
     } catch (err) {
       log(`[madeglow-mcp] upstream ${isRequest(message) ? message.method : 'message'} failed: ${err?.code ?? err?.name ?? 'Error'}`);
       if (isRequest(message) && pending.has(message.id)) {
-        settle(message.id);
         await answer(upstreamErrorFor(message.id, err));
       }
     }
@@ -166,7 +167,6 @@ export function createBridge({
       // A reply we already answered with a timeout error is dropped: the
       // client has moved on, and a second reply to one id breaks JSON-RPC.
       if (!pending.has(message.id)) return;
-      settle(message.id);
       if (message.id === initializeId && typeof message.result?.protocolVersion === 'string') {
         remote.setProtocolVersion?.(message.result.protocolVersion);
       }
@@ -186,6 +186,7 @@ export function createBridge({
     closed = true;
     for (const timer of pending.values()) clearTimeout(timer);
     pending.clear();
+    notifyIfIdle();
     try {
       await remote.terminateSession?.();
     } catch {
@@ -197,12 +198,11 @@ export function createBridge({
   local.onclose = () => void close();
 
   /**
-   * Resolve once every request already sent upstream has been answered (or
-   * has timed out). Used when the client closes stdin right after writing,
-   * so its last requests still get replies.
+   * At stdin EOF, wait for outstanding requests and all local writes,
+   * including timeout and upstream-error replies.
    */
   const drain = () =>
-    pending.size === 0 ? Promise.resolve() : new Promise((resolve) => drainWaiters.push(resolve));
+    idle() ? Promise.resolve() : new Promise((resolve) => drainWaiters.add(resolve));
 
   return {
     async start() {
