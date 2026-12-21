@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MadeGlow/made-glow-pro",
+  "title": "Made Glow Pro",
+  "description": "Read your Made Glow Pro schedule, bookings, earnings, working hours and clients with authorization.",
+  "version": "1.0.0",
+  "websiteUrl": "https://madeglow.com/mcp",
+  "repository": {
+    "url": "https://github.com/MadeGlow/agent-kit",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://madeglow.com/assets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.madeglow.com/mcp"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "made-glow-pro",
+  "version": "1.0.0",
+  "description": "Read the connected professional’s schedule, bookings, availability, earnings and client information within their Made Glow permissions.",
+  "author": {
+    "name": "Made Glow, Inc.",
+    "url": "https://madeglow.com"
+  },
+  "homepage": "https://madeglow.com/mcp",
+  "repository": "https://github.com/MadeGlow/agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "beauty",
+    "schedule",
+    "bookings",
+    "earnings",
+    "mcp"
+  ],
+  "displayName": "Made Glow Pro",
+  "logo": "./assets/icon.png",
+  "mcpServers": "./.mcp.json"
+}

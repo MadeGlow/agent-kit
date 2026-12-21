@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "made-glow-consumer": {
+      "type": "http",
+      "url": "https://api.madeglow.com/mcp/consumer"
+    }
+  }
+}

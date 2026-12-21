@@ -1,0 +1,24 @@
+{
+  "name": "made-glow-consumer",
+  "version": "1.0.0",
+  "description": "Search for Florida beauty professionals, compare published services and prices, and get a link to finish booking in Made Glow.",
+  "author": {
+    "name": "Made Glow, Inc.",
+    "url": "https://madeglow.com"
+  },
+  "homepage": "https://madeglow.com/mcp",
+  "repository": "https://github.com/MadeGlow/agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "beauty",
+    "florida",
+    "booking",
+    "hair",
+    "skincare",
+    "nails",
+    "mcp"
+  ],
+  "displayName": "Made Glow Consumer",
+  "logo": "./assets/icon.png",
+  "mcpServers": "./.mcp.json"
+}

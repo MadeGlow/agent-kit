@@ -1,0 +1,19 @@
+{
+  "name": "madeglow",
+  "owner": {
+    "name": "Made Glow, Inc.",
+    "email": "hello@madeglow.com"
+  },
+  "plugins": [
+    {
+      "name": "made-glow-consumer",
+      "source": "./plugins/made-glow-consumer",
+      "description": "Search for Florida beauty professionals, compare published services and prices, and get a link to finish booking in Made Glow."
+    },
+    {
+      "name": "made-glow-pro",
+      "source": "./plugins/made-glow-pro",
+      "description": "Read the connected professional’s schedule, bookings, availability, earnings and client information within their Made Glow permissions."
+    }
+  ]
+}

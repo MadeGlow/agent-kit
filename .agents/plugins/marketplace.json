@@ -1,0 +1,32 @@
+{
+  "name": "madeglow",
+  "interface": {
+    "displayName": "Made Glow"
+  },
+  "plugins": [
+    {
+      "name": "made-glow-consumer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/made-glow-consumer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "made-glow-pro",
+      "source": {
+        "source": "local",
+        "path": "./plugins/made-glow-pro"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Business & Operations"
+    }
+  ]
+}

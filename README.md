@@ -4,7 +4,43 @@ Everything an AI agent or a developer needs to use [Made Glow](https://madeglow.
 
 Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people find them through the Made Glow app (or through an agent) and book at the pro's location, or at their own when the pro is authorized for mobile service. Before a pro can be booked, the Made Glow team reviews a government photo ID and selfie, and the pro's Florida license is checked against state board records.
 
-**Read-only.** Nothing here books, charges or tips. `start_booking` returns a link; the person signs in to the Made Glow app to confirm and pay. No API key is needed for anything in this kit.
+**Read-only.** Nothing here books, charges or tips. `start_booking` returns a link; the person signs in to the Made Glow app to confirm and pay. Discovery is public. Professional data requires a separate connection for each professional.
+
+## Choose a plugin
+
+| Plugin | What it does | Connection |
+| --- | --- | --- |
+| [Made Glow Consumer](plugins/made-glow-consumer/) | Find beauty professionals in Florida, compare menus and open a booking link | Public, no sign-in for discovery |
+| [Made Glow Pro](plugins/made-glow-pro/) | Check your own schedule, bookings, earnings, working hours and clients | Your own read-only Pro authorization |
+
+### Codex
+
+Add the marketplace once, then install the plugin you want.
+
+```sh
+codex plugin marketplace add MadeGlow/agent-kit
+codex plugin add made-glow-consumer@madeglow
+```
+
+For professional access, follow [Pro setup](plugins/made-glow-pro/README.md) and run `codex plugin add made-glow-pro@madeglow`. Start a new session after installing.
+
+### Claude Code
+
+Run the command for the plugin you want.
+
+```text
+/plugin install made-glow-consumer --marketplace MadeGlow/agent-kit
+/plugin install made-glow-pro --marketplace MadeGlow/agent-kit
+```
+
+### Other MCP clients
+
+Connect over Streamable HTTP using the address for your role. OAuth requires an approved callback. If the client lacks one, configure a bearer credential in its secure settings for Pro. Never include a key in a shared configuration or a chat.
+
+- Consumer uses `https://api.madeglow.com/mcp/consumer`. Try “Find skincare near Fort Lauderdale.”
+- Pro uses `https://mcp.madeglow.com/mcp`. Try “What are my published working hours?”
+
+Cursor-compatible clients can use the marketplace at `.cursor-plugin/marketplace.json`. The Gemini CLI extension exposes both connections with separate tool lists. Only enable Pro in a trusted environment with your own MADEGLOW_PRO_MCP_TOKEN. Direct installation is independent of third-party directory approval.
 
 ## What's inside
 
@@ -23,7 +59,7 @@ MCP tools: `search_pros`, `get_pro`, `get_availability`, `start_booking`.
 
 ## Install
 
-The hosted MCP server is live. The npm packages and the MCP Registry listing are pending publication. To run the SDK, CLI or stdio bridge now from this repository:
+The hosted MCP server is live. The npm packages are pending publication. The remote-only directory manifests are in [registry](registry/). To run the SDK, CLI or stdio bridge now from this repository:
 
 ```sh
 git clone https://github.com/MadeGlow/agent-kit.git
