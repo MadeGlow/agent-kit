@@ -1,0 +1,42 @@
+name: Publish remote MCP servers
+on:
+  workflow_dispatch:
+    inputs:
+      role:
+        type: choice
+        description: Which remote should be published?
+        required: true
+        options: [consumer, pro]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'MadeGlow/agent-kit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Verify and publish the selected remote under the GitHub organization
+        env:
+          ROLE: ${{ inputs.role }}
+          VERSION: v1.8.1
+        run: |
+          set -euo pipefail
+          case "$ROLE" in consumer|pro) ;; *) exit 1 ;; esac
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$VERSION"
+          curl -fsSLO "$base/$archive"
+          curl -fsSLO "$base/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$VERSION" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish "registry/$ROLE.json"

@@ -1,0 +1,56 @@
+{
+  "name": "madeglow",
+  "owner": {
+    "name": "Made Glow, Inc.",
+    "email": "hello@madeglow.com"
+  },
+  "plugins": [
+    {
+      "name": "made-glow-consumer",
+      "version": "1.0.0",
+      "description": "Search for Florida beauty professionals, compare published services and prices, and get a link to finish booking in Made Glow.",
+      "author": {
+        "name": "Made Glow, Inc.",
+        "url": "https://madeglow.com"
+      },
+      "homepage": "https://madeglow.com/mcp",
+      "repository": "https://github.com/MadeGlow/agent-kit",
+      "license": "MIT",
+      "keywords": [
+        "beauty",
+        "florida",
+        "booking",
+        "hair",
+        "skincare",
+        "nails",
+        "mcp"
+      ],
+      "source": "./plugins/made-glow-consumer",
+      "category": "productivity"
+    },
+    {
+      "name": "made-glow-pro",
+      "version": "1.0.0",
+      "description": "Read the connected professional’s schedule, bookings, availability, earnings and client information within their Made Glow permissions.",
+      "author": {
+        "name": "Made Glow, Inc.",
+        "url": "https://madeglow.com"
+      },
+      "homepage": "https://madeglow.com/mcp",
+      "repository": "https://github.com/MadeGlow/agent-kit",
+      "license": "MIT",
+      "keywords": [
+        "beauty",
+        "schedule",
+        "bookings",
+        "earnings",
+        "mcp"
+      ],
+      "source": "./plugins/made-glow-pro",
+      "category": "productivity"
+    }
+  ],
+  "metadata": {
+    "description": "Search for beauty professionals in Florida or check your own Made Glow Pro schedule and earnings."
+  }
+}

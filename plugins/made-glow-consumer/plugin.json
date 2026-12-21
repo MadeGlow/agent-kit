@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "made-glow-consumer",
+  "version": "1.0.0",
+  "description": "Search for Florida beauty professionals, compare published services and prices, and get a link to finish booking in Made Glow.",
+  "author": {
+    "name": "Made Glow, Inc.",
+    "url": "https://madeglow.com"
+  },
+  "homepage": "https://madeglow.com/mcp",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Made Glow Consumer",
+        "shortDescription": "Find a beauty professional",
+        "longDescription": "Search for Florida beauty professionals, compare published services and prices, and get a link to finish booking in Made Glow.",
+        "developerName": "Made Glow, Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "Find skincare professionals in Fort Lauderdale.",
+          "Compare menu prices for nail services in Boca Raton."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "websiteURL": "https://madeglow.com/mcp",
+        "privacyPolicyURL": "https://madeglow.com/privacy",
+        "termsOfServiceURL": "https://madeglow.com/terms",
+        "supportURL": "https://madeglow.com/contact"
+      }
+    }
+  },
+  "repository": "https://github.com/MadeGlow/agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "beauty",
+    "florida",
+    "booking",
+    "hair",
+    "skincare",
+    "nails",
+    "mcp"
+  ]
+}

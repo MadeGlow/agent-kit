@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "made-glow-pro": {
+      "type": "http",
+      "url": "https://mcp.madeglow.com/mcp"
+    }
+  }
+}

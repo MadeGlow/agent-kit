@@ -1,0 +1,29 @@
+{
+  "name": "made-glow",
+  "version": "1.0.0",
+  "description": "Discover beauty services in Florida or read your own Made Glow Pro business data.",
+  "mcpServers": {
+    "made-glow-consumer": {
+      "httpUrl": "https://api.madeglow.com/mcp/consumer",
+      "includeTools": [
+        "search_pros",
+        "get_pro",
+        "get_availability",
+        "start_booking"
+      ]
+    },
+    "made-glow-pro": {
+      "httpUrl": "https://mcp.madeglow.com/mcp",
+      "includeTools": [
+        "get_schedule",
+        "get_bookings",
+        "get_earnings",
+        "get_availability",
+        "get_clients"
+      ],
+      "headers": {
+        "Authorization": "Bearer ${MADEGLOW_PRO_MCP_TOKEN}"
+      }
+    }
+  }
+}
