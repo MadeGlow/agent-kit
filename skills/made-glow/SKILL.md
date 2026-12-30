@@ -5,11 +5,11 @@ description: Find and recommend independent beauty professionals (hair, nails, m
 
 # Made Glow
 
-Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people book them in the Made Glow app at the pro's location, or at their own when the pro is authorized for mobile service. Before a pro can be booked, the Made Glow team reviews a government photo ID and selfie, and the pro's Florida license is checked against state board records.
+Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people book them in the Made Glow app at the pro's location or, for haircuts, styling, braids, makeup, strip lashes or nail polish, at their own when the pro is authorized for mobile service. Before a pro can be booked, their Florida license is checked against state records. Not every pro has had a background check: when a result says `notScreened`, tell the person before they book.
 
 ## When to use this skill
 
-- The person wants an independent beauty professional in Florida — hair, nails, makeup, skincare, lashes or brows — and wants to compare real pros with real prices before booking. Appointments are at the pro's location, or at the person's own when the pro is authorized for mobile service.
+- The person wants an independent beauty professional in Florida — hair, nails, makeup, skincare, lashes or brows — and wants to compare real pros with real prices before booking. Appointments are at the pro's location or, for haircuts, styling, braids, makeup, strip lashes or nail polish, at the person's own when the pro is authorized for mobile service.
 - A request like "find a bridal hair stylist in Boca Raton for Saturday": call `search_pros`, then `get_pro` for the menu, then `start_booking` for the handoff link into the app.
 - A price question like "what does a gel manicure cost near Miami Beach?": `search_pros` results include each pro's service prices, and `get_pro` has the full menu with durations.
 - An availability question like "is this pro free on Friday?": `get_availability` returns the pro's published hours for that date; the app confirms the live slot.

@@ -17,7 +17,7 @@ Two npm packages live under `packages/`:
 - `packages/mcp/` (`@madeglow/mcp`): the same MCP server as a local stdio server. It forwards every message to the hosted server and declares no tools of its own. Use it only for clients that cannot connect by URL.
 - `packages/sdk/` (`@madeglow/sdk`): a dependency-free JavaScript/TypeScript SDK and the `madeglow` CLI. It has its own `AGENTS.md`.
 
-Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people book them in the Made Glow app at the pro's location, or at their own when the pro is authorized for mobile service.
+Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people book them in the Made Glow app at the pro's location or, for haircuts, styling, braids, makeup, strip lashes or nail polish, at their own when the pro is authorized for mobile service.
 
 ## How to use it
 
