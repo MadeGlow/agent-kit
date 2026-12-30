@@ -2,7 +2,7 @@
 
 Everything an AI agent or a developer needs to use [Made Glow](https://madeglow.com) from their own tools: the public MCP server config, two Agent Skills, an Agent Plugins manifest, the manifest for the official MCP Registry, and the source for two npm packages (an SDK with a CLI, and a stdio MCP server).
 
-Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people find them through the Made Glow app (or through an agent) and book at the pro's location, or at their own when the pro is authorized for mobile service. Before a pro can be booked, the Made Glow team reviews a government photo ID and selfie, and the pro's Florida license is checked against state board records.
+Made Glow is a beauty marketplace for Florida. Independent hair, nail, makeup, skincare, lash and brow professionals publish their own menus and prices; people find them through the Made Glow app (or through an agent) and book at the pro's location or, for haircuts, styling, braids, makeup, strip lashes or nail polish, at their own when the pro is authorized for mobile service. Before a pro can be booked, their Florida license is checked against state records. Not every pro has had a background check: when a result says `notScreened`, tell the person before they book.
 
 **Read-only.** Nothing here books, charges or tips. `start_booking` returns a link; the person signs in to the Made Glow app to confirm and pay. Discovery is public. Professional data requires a separate connection for each professional.
 
